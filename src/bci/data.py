@@ -311,7 +311,7 @@ def plot_session_rms_distributions(
     sessions_2a = ("T", "E")
     rms_2a = [
         compute_session_rms_uv(
-            load_bci_competition_iv_2a_session(data_directory, subj_2a, sess),
+            load_bci_competition_iv_2a_session(path_2a, subj_2a, sess),
             window_seconds=window_seconds,
         )
         for sess in sessions_2a
@@ -320,7 +320,7 @@ def plot_session_rms_distributions(
     sessions_2b = (1, 2, 3, 4, 5)
     rms_2b = [
         compute_session_rms_uv(
-            load_bci_competition_iv_2b_session(data_directory, subj_2b, sess),
+            load_bci_competition_iv_2b_session(path_2b, subj_2b, sess),
             window_seconds=window_seconds,
         )
         for sess in sessions_2b
@@ -371,7 +371,7 @@ def plot_session_rms_distributions(
 
         bp = ax.boxplot(
             data_list,
-            labels=labels,
+            tick_labels=labels,
             patch_artist=True,
             showfliers=False,
             widths=0.36 if len(labels) == 2 else 0.42,
