@@ -221,6 +221,10 @@ def _parse_args():
         ),
     )
     parser.add_argument(
+        "--events-output-root", type=Path, default=None,
+        help="Optional per-subject Stage-I and Stage-II CSV exports for controlled sweeps.",
+    )
+    parser.add_argument(
         "--markdown-output",
         type=Path,
         default=Path("outputs/metrics/bci_table1_reproduction.md"),
@@ -231,6 +235,20 @@ def _parse_args():
         default=Path("outputs/metrics/bci_table1_comparison.csv"),
     )
     return parser.parse_args()
+
+
+def _save_subject_events(args, dataset: str, subject_id: str, cse_result) -> None:
+    """Export paired evidence without changing the published-layout results."""
+    if args.events_output_root is None:
+        return
+    destination = args.events_output_root / dataset
+    destination.mkdir(parents=True, exist_ok=True)
+    cse_result.warning_results.to_csv(
+        destination / f"{subject_id}_stage1.csv", index=False
+    )
+    cse_result.validation_results.to_csv(
+        destination / f"{subject_id}_stage2.csv", index=False
+    )
 
 
 def _run_2a(args, subject: int) -> Table1Row:
@@ -301,6 +319,7 @@ def _run_2a(args, subject: int) -> Table1Row:
         ),
         validation_false_alarm_rate=args.validation_false_alarm_rate,
     )
+    _save_subject_events(args, "2a", result.subject, result.cse_result)
     # Stage-II diagnostics for Dataset 2A
     _print_stage2_diagnostics(
         result.subject,
@@ -381,6 +400,7 @@ def _run_2b(args, subject: int) -> Table1Row:
         ),
     )
 
+    _save_subject_events(args, "2b", subject_id, cse_result)
     # Stage-II diagnostics for Dataset 2B
     _print_stage2_diagnostics(
         subject_id,
