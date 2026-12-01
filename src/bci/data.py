@@ -269,14 +269,33 @@ def compute_session_rms_uv(
 
 
 def plot_session_rms_distributions(
-    data_directory: str | Path,
+    data_directory: str | Path | None = None,
     *,
+    data_directory_2a: str | Path | None = None,
+    data_directory_2b: str | Path | None = None,
     subject_2a: int = 1,
     subject_2b: int = 1,
     window_seconds: float = 1.0,
     output_path: str | Path | None = None,
     show: bool = True,
-) -> Any:
+):
+    path_2a = (
+        data_directory_2a
+        if data_directory_2a is not None
+        else data_directory
+    )
+    path_2b = (
+        data_directory_2b
+        if data_directory_2b is not None
+        else data_directory
+    )
+
+    if path_2a is None or path_2b is None:
+        raise ValueError(
+            "Provide both dataset directories, "
+            "or a shared data_directory."
+        )
+
     """Plot session-wise EEG RMS (µV) boxplots for Dataset 2A and Dataset 2B."""
     try:
         import matplotlib.pyplot as plt
