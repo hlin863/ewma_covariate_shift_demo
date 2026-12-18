@@ -9,11 +9,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.adaptation.twin_adapt.config import TwinAdaptConfig
 
@@ -34,7 +37,7 @@ EVIDENCE_FILES = {
     "fixed": ("trials.csv", "summary.json"),
     "matched": ("paired_predictions.csv", "comparison_summary.json"),
     "optimized": ("candidate_history.csv", "final_evaluation/trials.csv",
-                  "optimization_summary.json"),
+                  "development_split.json", "optimization_summary.json"),
 }
 
 
@@ -69,8 +72,11 @@ def _validate_run(path: Path, experiment: str, dataset: str, subject: int):
     try:
         summary = json.loads((path / SUMMARY_FILES[experiment]).read_text(
             encoding="utf-8"))
-        if (summary.get("dataset") != dataset
-                or int(summary.get("subject", -1)) != subject):
+        identity = summary
+        if experiment == "optimized":
+            identity = json.loads((path / "development_split.json").read_text(encoding="utf-8"))
+        if (identity.get("dataset") != dataset
+                or int(identity.get("subject", -1)) != subject):
             return None
         if experiment == "matched":
             for name in ("frozen_accuracy", "adaptive_accuracy",
