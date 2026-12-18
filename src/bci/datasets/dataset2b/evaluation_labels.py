@@ -54,8 +54,14 @@ def resolve_dataset_2b_evaluation_label_path(
     )
 
 
-def load_dataset_2b_evaluation_labels(label_path: str | Path) -> np.ndarray:
-    """Load one official Dataset 2B evaluation label vector as 0/1 classes."""
+def load_dataset_2b_evaluation_labels(
+    label_path: str | Path, *, expected_trials: int = 160
+) -> np.ndarray:
+    """Load official 2B labels with an explicitly validated per-session length.
+
+    Most evaluation sessions have 160 trials. A shorter B02 session is
+    accepted only when its GDF cue count was checked by the caller.
+    """
 
     path = Path(label_path)
     if not path.is_file():
@@ -65,12 +71,20 @@ def load_dataset_2b_evaluation_labels(label_path: str | Path) -> np.ndarray:
     if "classlabel" not in data:
         raise ValueError(f"{path} does not contain 'classlabel'.")
 
-    labels = np.asarray(data["classlabel"]).reshape(-1).astype(int)
-    if labels.size != 160:
+    if isinstance(expected_trials, bool) or not isinstance(expected_trials, int) or expected_trials < 1:
+        raise ValueError("expected_trials must be a positive integer.")
+
+    raw_labels = np.asarray(data["classlabel"]).reshape(-1)
+    if raw_labels.size != expected_trials:
         raise ValueError(
-            "Dataset 2B evaluation sessions IV/V should contain 160 labels; "
-            f"received {labels.size}."
+            f"{path.name}: expected {expected_trials} labels for the verified "
+            f"session, received {raw_labels.size}."
         )
+    if not np.isfinite(raw_labels).all():
+        raise ValueError(f"{path.name}: labels must be finite.")
+    if not np.all(raw_labels == np.floor(raw_labels)):
+        raise ValueError(f"{path.name}: labels must be integers.")
+    labels = raw_labels.astype(int)
 
     unique = set(np.unique(labels).tolist())
     if unique.issubset({1, 2}):
