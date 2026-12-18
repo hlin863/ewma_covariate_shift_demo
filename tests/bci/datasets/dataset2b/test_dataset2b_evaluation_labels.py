@@ -52,3 +52,38 @@ def test_dataset_2b_label_loader_rejects_wrong_length(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="160 labels"):
         load_dataset_2b_evaluation_labels(path)
+
+
+def test_b02_verified_short_evaluation_labels_are_accepted(tmp_path: Path) -> None:
+    path = tmp_path / "B0204E.mat"
+    labels = np.tile(np.asarray([1, 2], dtype=int), 60)
+    savemat(path, {"classlabel": labels.reshape(-1, 1)})
+
+    result = load_dataset_2b_evaluation_labels(path, expected_trials=120)
+
+    assert result.shape == (120,)
+    np.testing.assert_array_equal(result[:4], [0, 1, 0, 1])
+
+
+def test_b02_short_labels_are_not_accepted_without_explicit_count(tmp_path: Path) -> None:
+    path = tmp_path / "B0204E.mat"
+    savemat(path, {"classlabel": np.ones((120, 1), dtype=int)})
+
+    with pytest.raises(ValueError, match="160 labels"):
+        load_dataset_2b_evaluation_labels(path)
+
+
+def test_b02_gdf_and_mat_count_must_match(tmp_path: Path) -> None:
+    path = tmp_path / "B0204E.mat"
+    savemat(path, {"classlabel": np.ones((120, 1), dtype=int)})
+
+    with pytest.raises(ValueError, match="160 labels"):
+        load_dataset_2b_evaluation_labels(path, expected_trials=160)
+
+
+def test_invalid_label_values_not_silently_cast_to_integers(tmp_path: Path) -> None:
+    path = tmp_path / "B0204E.mat"
+    savemat(path, {"classlabel": np.full((120, 1), 1.5)})
+
+    with pytest.raises(ValueError, match="integers"):
+        load_dataset_2b_evaluation_labels(path, expected_trials=120)
