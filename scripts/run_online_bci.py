@@ -65,23 +65,53 @@ def prepare(dataset, subject, data_2a, labels_2a, data_2b, labels_2b, seed, *, i
     from src.bci.datasets.dataset2b.evaluation_labels import (
         load_dataset_2b_evaluation_labels, resolve_dataset_2b_evaluation_label_path,
     )
-    sessions = [
-        extract_dataset_2b_trials(load_bci_competition_iv_2b_session(data_2b, subject, i))
+    raw_sessions = [
+        load_bci_competition_iv_2b_session(data_2b, subject, i)
         for i in range(1, 6)
     ]
-    # Evaluation labels are absent from the GDF files; load official MAT labels,
-    # and align them to the extracted 160 trials in each evaluation session.
+    sessions = [extract_dataset_2b_trials(raw) for raw in raw_sessions]
+
+    # Labels correspond to 783 cue events in the original GDF. A dropped
+    # trial may shift all subsequent labels, so check before attaching labels.
     for session_index in (4, 5):
+        raw = raw_sessions[session_index - 1]
+        trials = sessions[session_index - 1]
+        cue_count = sum(
+            str(description).strip() == "783"
+            for _, _, description in raw.annotations
+        )
+        extracted_count = len(trials.labels)
+        session_name = f"B{subject:02d}{session_index:02d}E"
+
+        if cue_count != extracted_count:
+            raise ValueError(
+                f"{session_name}: {cue_count} GDF cues but only "
+                f"{extracted_count} usable EEG trials. "
+                "Labels cannot safely be aligned after skipped trials."
+            )
+
+        # B02 is the only subject allowed a 120-trial evaluation session.
+        # The shorter count must be present in the GDF, not just the MAT.
+        allowed = {120, 160} if subject == 2 else {160}
+        if cue_count not in allowed:
+            raise ValueError(
+                f"{session_name}: {cue_count} evaluation cues; "
+                f"expected one of {sorted(allowed)}."
+            )
+
         label_file = resolve_dataset_2b_evaluation_label_path(
             subject, session_index, data_directory=data_2b,
             labels_directory=labels_2b,
         )
-        labels = load_dataset_2b_evaluation_labels(label_file)
-        if len(sessions[session_index - 1].labels) != len(labels):
-            raise ValueError("2B evaluation labels must match extracted trial order")
-        sessions[session_index - 1] = replace(
-            sessions[session_index - 1], labels=labels
+        labels = load_dataset_2b_evaluation_labels(
+            label_file, expected_trials=cue_count,
         )
+        if len(labels) != extracted_count:
+            raise ValueError(
+                f"{session_name}: {len(labels)} labels vs "
+                f"{extracted_count} extracted EEG trials."
+            )
+        sessions[session_index - 1] = replace(trials, labels=labels)
     protocol = prepare_cse_uael_2019_protocol(sessions, random_state=seed)
     features = build_dataset_2b_development_fbcsp_features(
         protocol.development, protocol.evaluation
