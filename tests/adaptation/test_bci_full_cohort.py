@@ -16,6 +16,8 @@ def _write_fake_result(experiment, dataset, subject, args):
         if file.endswith(".csv"):
             target.write_text("trial_index,prediction\n1,1\n")
     summary = {"dataset": dataset, "subject": subject}
+    if experiment == "optimized":
+        (path / "development_split.json").write_text(json.dumps(summary))
     if experiment == "matched":
         summary.update(frozen_accuracy=0.5, adaptive_accuracy=0.6,
                        accuracy_difference_pp=10.0, adaptive_updates=1)
