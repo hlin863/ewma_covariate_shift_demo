@@ -1,0 +1,3 @@
+batch,released_at_batch,old_state,new_state,action
+0,0,0,2,initial_update
+2,2,2,0,new_concept_update

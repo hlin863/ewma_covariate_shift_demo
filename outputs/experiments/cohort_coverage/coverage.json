@@ -1,10 +1,10 @@
 {
   "scope": "BCI Competition IV datasets 2A/2B, subjects 1..9",
-  "generated_at": "2026-12-18T12:23:08.974878+00:00",
-  "commit": "0991be2d8fb0cc5a1dab4383fa357048402d9f35",
+  "generated_at": "2026-12-18T13:42:44.262784+00:00",
+  "commit": "7db8e9a442be8ed1284e918b5491494aa7cefbf2",
   "required_count": 54,
-  "verified_count": 51,
-  "complete": false,
+  "verified_count": 54,
+  "complete": true,
   "rows": [
     {
       "experiment": "fixed",
@@ -15,95 +15,95 @@
       "accuracy": 0.8819444444444444,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:20:33.793757+00:00"
+      "timestamp": "2026-12-18T13:42:17.491222+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A02",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_02\\20261218T122036302856Z_b6fa1506",
       "accuracy": 0.5763888888888888,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:20:33.849327+00:00"
+      "timestamp": "2026-12-18T13:42:17.597254+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_03\\20261218T122039880497Z_fcf18397",
       "accuracy": 0.9375,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:20:37.820668+00:00"
+      "timestamp": "2026-12-18T13:42:17.686628+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_04\\20261218T122042332322Z_50d27021",
       "accuracy": 0.6805555555555556,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:20:40.349869+00:00"
+      "timestamp": "2026-12-18T13:42:17.758308+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_05\\20261218T122044926991Z_a72953b5",
       "accuracy": 0.6527777777777778,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:20:42.789593+00:00"
+      "timestamp": "2026-12-18T13:42:17.844630+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_06\\20261218T122047466333Z_c50a8f77",
       "accuracy": 0.6944444444444444,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:20:45.432197+00:00"
+      "timestamp": "2026-12-18T13:42:17.932250+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_07\\20261218T122049978315Z_c707b492",
       "accuracy": 0.7847222222222222,
       "updates": 5,
       "error": "",
-      "timestamp": "2026-12-18T12:20:47.929190+00:00"
+      "timestamp": "2026-12-18T13:42:18.024218+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_08\\20261218T122052547122Z_249ac9e9",
       "accuracy": 0.9375,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:20:50.456464+00:00"
+      "timestamp": "2026-12-18T13:42:18.116797+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2a",
       "subject": "A09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2a\\subject_09\\20261218T122055079307Z_ed6af8b9",
       "accuracy": 0.8333333333333334,
       "updates": 6,
       "error": "",
-      "timestamp": "2026-12-18T12:20:53.011508+00:00"
+      "timestamp": "2026-12-18T13:42:18.204874+00:00"
     },
     {
       "experiment": "fixed",
@@ -114,95 +114,95 @@
       "accuracy": 0.6625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:20:55.573743+00:00"
+      "timestamp": "2026-12-18T13:42:18.287683+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B02",
-      "status": "failed",
-      "path": "",
-      "accuracy": "",
-      "updates": "",
-      "error": "ValueError: Dataset 2B evaluation sessions IV/V should contain 160 labels; received 120.",
-      "timestamp": "2026-12-18T12:20:55.626492+00:00"
+      "status": "completed",
+      "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_02\\20261218T134224898421Z_1c55ffc5",
+      "accuracy": 0.5571428571428572,
+      "updates": 1,
+      "error": "",
+      "timestamp": "2026-12-18T13:42:18.375222+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_03\\20261218T122058866370Z_ad92b136",
       "accuracy": 0.571875,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:20:56.802878+00:00"
+      "timestamp": "2026-12-18T13:42:27.787434+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_04\\20261218T122101482746Z_0a61cb77",
       "accuracy": 0.95,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:20:59.358421+00:00"
+      "timestamp": "2026-12-18T13:42:27.858370+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_05\\20261218T122103963375Z_03f44375",
       "accuracy": 0.890625,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:21:01.933741+00:00"
+      "timestamp": "2026-12-18T13:42:27.947745+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_06\\20261218T122106490051Z_fdeeeb30",
       "accuracy": 0.8125,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:21:04.502273+00:00"
+      "timestamp": "2026-12-18T13:42:28.050835+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_07\\20261218T122109034181Z_5a8b6d12",
       "accuracy": 0.715625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:21:07.012567+00:00"
+      "timestamp": "2026-12-18T13:42:28.133093+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_08\\20261218T122111706754Z_f5fa455c",
       "accuracy": 0.878125,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:09.525537+00:00"
+      "timestamp": "2026-12-18T13:42:28.220043+00:00"
     },
     {
       "experiment": "fixed",
       "dataset": "2b",
       "subject": "B09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_bci\\2b\\subject_09\\20261218T122114145546Z_6c44e003",
       "accuracy": 0.790625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:21:12.178233+00:00"
+      "timestamp": "2026-12-18T13:42:28.300493+00:00"
     },
     {
       "experiment": "matched",
@@ -213,95 +213,95 @@
       "accuracy": 0.8819444444444444,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:21:14.675491+00:00"
+      "timestamp": "2026-12-18T13:42:28.365553+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A02",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_02\\20261218T122116808811Z_d784f732",
       "accuracy": 0.5763888888888888,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:14.726201+00:00"
+      "timestamp": "2026-12-18T13:42:28.444291+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_03\\20261218T122118966416Z_6e69e6ce",
       "accuracy": 0.9375,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:16.875991+00:00"
+      "timestamp": "2026-12-18T13:42:28.519692+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_04\\20261218T122122238242Z_84e7112b",
       "accuracy": 0.6805555555555556,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:19.041427+00:00"
+      "timestamp": "2026-12-18T13:42:28.615938+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_05\\20261218T122126798417Z_5beaf435",
       "accuracy": 0.6527777777777778,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:22.348153+00:00"
+      "timestamp": "2026-12-18T13:42:28.695580+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_06\\20261218T122131023688Z_fe27f05a",
       "accuracy": 0.6944444444444444,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:21:26.933162+00:00"
+      "timestamp": "2026-12-18T13:42:28.801556+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_07\\20261218T122135342140Z_652d0694",
       "accuracy": 0.7847222222222222,
       "updates": 5,
       "error": "",
-      "timestamp": "2026-12-18T12:21:31.148812+00:00"
+      "timestamp": "2026-12-18T13:42:28.902799+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_08\\20261218T122139819307Z_0b818aab",
       "accuracy": 0.9375,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:21:35.474372+00:00"
+      "timestamp": "2026-12-18T13:42:28.996116+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2a",
       "subject": "A09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2a\\subject_09\\20261218T122144254058Z_2bad6081",
       "accuracy": 0.8333333333333334,
       "updates": 6,
       "error": "",
-      "timestamp": "2026-12-18T12:21:39.939961+00:00"
+      "timestamp": "2026-12-18T13:42:29.097429+00:00"
     },
     {
       "experiment": "matched",
@@ -312,95 +312,95 @@
       "accuracy": 0.6625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:21:44.377896+00:00"
+      "timestamp": "2026-12-18T13:42:29.267284+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B02",
-      "status": "failed",
-      "path": "",
-      "accuracy": "",
-      "updates": "",
-      "error": "ValueError: Dataset 2B evaluation sessions IV/V should contain 160 labels; received 120.",
-      "timestamp": "2026-12-18T12:21:44.449098+00:00"
+      "status": "completed",
+      "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_02\\20261218T134234389097Z_524224b0",
+      "accuracy": 0.5571428571428572,
+      "updates": 1,
+      "error": "",
+      "timestamp": "2026-12-18T13:42:29.346677+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_03\\20261218T122151304808Z_5c86364a",
       "accuracy": 0.571875,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:21:46.962052+00:00"
+      "timestamp": "2026-12-18T13:42:34.529474+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_04\\20261218T122155868297Z_22b38e97",
       "accuracy": 0.95,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:21:51.430257+00:00"
+      "timestamp": "2026-12-18T13:42:34.628350+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_05\\20261218T122200528267Z_830ed198",
       "accuracy": 0.890625,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:21:55.992941+00:00"
+      "timestamp": "2026-12-18T13:42:34.717183+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_06\\20261218T122203797989Z_41378c51",
       "accuracy": 0.8125,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:22:00.678315+00:00"
+      "timestamp": "2026-12-18T13:42:34.806212+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_07\\20261218T122205883599Z_4e4f790f",
       "accuracy": 0.715625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:22:03.866964+00:00"
+      "timestamp": "2026-12-18T13:42:34.918781+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_08\\20261218T122208177768Z_d80a1908",
       "accuracy": 0.878125,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:22:05.957150+00:00"
+      "timestamp": "2026-12-18T13:42:35.019666+00:00"
     },
     {
       "experiment": "matched",
       "dataset": "2b",
       "subject": "B09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\matched_bci_comparison\\2b\\subject_09\\20261218T122210261894Z_476bf616",
       "accuracy": 0.790625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:22:08.247358+00:00"
+      "timestamp": "2026-12-18T13:42:35.107576+00:00"
     },
     {
       "experiment": "optimized",
@@ -411,95 +411,95 @@
       "accuracy": 0.8819444444444444,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:22:10.335282+00:00"
+      "timestamp": "2026-12-18T13:42:35.200717+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A02",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_02\\20261218T122212918681Z_7eb999af",
       "accuracy": 0.5763888888888888,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:22:10.476859+00:00"
+      "timestamp": "2026-12-18T13:42:35.328224+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_03\\20261218T122215739950Z_98fbeebc",
       "accuracy": 0.9236111111111112,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:22:13.657129+00:00"
+      "timestamp": "2026-12-18T13:42:35.461258+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_04\\20261218T122218458986Z_cc581e34",
       "accuracy": 0.6805555555555556,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:22:16.469156+00:00"
+      "timestamp": "2026-12-18T13:42:35.607384+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_05\\20261218T122221462917Z_bcc98a96",
       "accuracy": 0.6527777777777778,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:22:19.213954+00:00"
+      "timestamp": "2026-12-18T13:42:35.723291+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_06\\20261218T122224387726Z_fc16aee0",
       "accuracy": 0.6944444444444444,
       "updates": 4,
       "error": "",
-      "timestamp": "2026-12-18T12:22:22.195482+00:00"
+      "timestamp": "2026-12-18T13:42:35.965461+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_07\\20261218T122227257452Z_b24970ea",
       "accuracy": 0.7916666666666666,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:22:25.162738+00:00"
+      "timestamp": "2026-12-18T13:42:36.090242+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_08\\20261218T122230349014Z_d8fd9e34",
       "accuracy": 0.9375,
       "updates": 1,
       "error": "",
-      "timestamp": "2026-12-18T12:22:28.036244+00:00"
+      "timestamp": "2026-12-18T13:42:36.208926+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2a",
       "subject": "A09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2a\\subject_09\\20261218T122233149221Z_a5e2a494",
       "accuracy": 0.8333333333333334,
       "updates": 6,
       "error": "",
-      "timestamp": "2026-12-18T12:22:31.095452+00:00"
+      "timestamp": "2026-12-18T13:42:36.322130+00:00"
     },
     {
       "experiment": "optimized",
@@ -510,95 +510,95 @@
       "accuracy": 0.69375,
       "updates": 5,
       "error": "",
-      "timestamp": "2026-12-18T12:22:33.858424+00:00"
+      "timestamp": "2026-12-18T13:42:36.439704+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B02",
-      "status": "failed",
-      "path": "",
-      "accuracy": "",
-      "updates": "",
-      "error": "ValueError: Dataset 2B evaluation sessions IV/V should contain 160 labels; received 120.",
-      "timestamp": "2026-12-18T12:22:33.908221+00:00"
+      "status": "completed",
+      "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_02\\20261218T134241316498Z_4bb7eecd",
+      "accuracy": 0.5785714285714286,
+      "updates": 2,
+      "error": "",
+      "timestamp": "2026-12-18T13:42:36.555489+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B03",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_03\\20261218T122237194066Z_a20629c1",
       "accuracy": 0.584375,
       "updates": 5,
       "error": "",
-      "timestamp": "2026-12-18T12:22:35.185669+00:00"
+      "timestamp": "2026-12-18T13:42:43.356157+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B04",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_04\\20261218T122239943137Z_0bf8f37c",
       "accuracy": 0.953125,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:22:37.896685+00:00"
+      "timestamp": "2026-12-18T13:42:43.481507+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B05",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_05\\20261218T122242695554Z_c92a25e9",
       "accuracy": 0.890625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:22:40.621096+00:00"
+      "timestamp": "2026-12-18T13:42:43.589526+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B06",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_06\\20261218T122246056388Z_09d557b6",
       "accuracy": 0.803125,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:22:43.692944+00:00"
+      "timestamp": "2026-12-18T13:42:43.699842+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B07",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_07\\20261218T122252958228Z_c41fbdf7",
       "accuracy": 0.7125,
       "updates": 3,
       "error": "",
-      "timestamp": "2026-12-18T12:22:47.408955+00:00"
+      "timestamp": "2026-12-18T13:42:43.961292+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B08",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_08\\20261218T122300126189Z_06785e26",
       "accuracy": 0.85625,
       "updates": 0,
       "error": "",
-      "timestamp": "2026-12-18T12:22:55.203760+00:00"
+      "timestamp": "2026-12-18T13:42:44.075512+00:00"
     },
     {
       "experiment": "optimized",
       "dataset": "2b",
       "subject": "B09",
-      "status": "completed",
+      "status": "reused",
       "path": "outputs\\experiments\\twin_adapt_optimization\\2b\\subject_09\\20261218T122306592806Z_87725e70",
       "accuracy": 0.790625,
       "updates": 2,
       "error": "",
-      "timestamp": "2026-12-18T12:23:01.977916+00:00"
+      "timestamp": "2026-12-18T13:42:44.202080+00:00"
     }
   ]
 }
