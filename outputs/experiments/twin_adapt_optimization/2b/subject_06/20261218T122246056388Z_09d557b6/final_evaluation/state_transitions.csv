@@ -1,0 +1,5 @@
+batch,released_at_batch,old_state,new_state,action
+2,2,0,1,warning_started
+3,3,1,0,recovered_without_update
+5,5,0,1,warning_started
+6,6,1,0,recovered_without_update

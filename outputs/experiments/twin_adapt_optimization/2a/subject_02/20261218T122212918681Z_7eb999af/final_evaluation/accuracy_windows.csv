@@ -1,0 +1,15 @@
+batch,released_at_batch,prev_accuracy,curr_accuracy,gamma,delta,warning_threshold,adaptation_threshold,original_model_version,reference_new_concept_accuracy,action
+0,0,0.6,0.4,0.95,0.8,0.57,0.48,0,,initial_update
+1,1,0.8,0.4,0.95,0.8,0.76,0.6400000000000001,1,0.4,collect_new_concept
+2,2,0.8,0.6,0.95,0.8,0.76,0.6400000000000001,1,0.4,collect_new_concept
+3,3,0.6,0.6,0.95,0.8,0.57,0.48,1,0.4,collect_new_concept
+4,4,0.4,1.0,0.95,0.8,0.38,0.32000000000000006,1,0.4,collect_new_concept
+5,5,0.6,0.4,0.95,0.8,0.57,0.48,1,0.4,collect_new_concept
+6,6,0.6,0.2,0.95,0.8,0.57,0.48,1,,new_concept_update
+7,7,0.4,0.4,0.95,0.8,0.38,0.32000000000000006,2,,none
+8,8,1.0,0.6,0.95,0.8,0.95,0.8,2,,initial_update
+9,9,0.8,0.4,0.95,0.8,0.76,0.6400000000000001,3,0.4,collect_new_concept
+10,10,0.6,0.6,0.95,0.8,0.57,0.48,3,0.4,collect_new_concept
+11,11,0.6,0.2,0.95,0.8,0.57,0.48,3,,new_concept_update
+12,12,0.6,0.6,0.95,0.8,0.57,0.48,4,,none
+13,13,0.6,0.8,0.95,0.8,0.57,0.48,4,,none

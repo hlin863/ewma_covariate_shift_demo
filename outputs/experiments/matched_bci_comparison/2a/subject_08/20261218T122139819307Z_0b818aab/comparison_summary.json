@@ -1,0 +1,41 @@
+{
+  "dataset": "2a",
+  "subject": 8,
+  "seed": 42,
+  "data_fingerprint": "b772a827eedd8259bda4793147b4bd5fec982511b7b8869f4fe5f8648259ea90",
+  "training_trials": 100,
+  "evaluation_trials": 144,
+  "frozen_accuracy": 0.9236111111111112,
+  "adaptive_accuracy": 0.9375,
+  "accuracy_difference_pp": 1.388888888888884,
+  "frozen_updates": 0,
+  "adaptive_updates": 1,
+  "adaptive_retrain_seconds": 0.0020517000011750497,
+  "adaptive_config": {
+    "batch_size": 10,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": 0,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "frozen_config": {
+    "batch_size": 10,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": null,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "comparison": "matched_frozen_vs_accuracy_triggered",
+  "evaluation_type": "offline_feature_level_replay",
+  "commit": "0991be2d8fb0cc5a1dab4383fa357048402d9f35"
+}

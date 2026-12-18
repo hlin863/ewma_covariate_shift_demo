@@ -1,0 +1,2 @@
+dataset,subject,run_id,classifier,training_trials,evaluation_trials,feature_count,accuracy,updates,warning_events,state_transitions,pending_feedback_batches,retrain_seconds,commit,interpretation,label_protocol,dataset_protocol
+2b,6,20261218T122106490051Z_fdeeeb30,linear_svm,280,320,20,0.8125,3,4,4,0,0.005487099999299971,0991be2d8fb0cc5a1dab4383fa357048402d9f35,operational TWIN-ADAPT; feature-level replay,official evaluation truth released to controller after full prediction batch,2A: session I development/session II evaluation; 2B: sessions I-III development/IV-V evaluation

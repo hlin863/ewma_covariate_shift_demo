@@ -1,0 +1,9 @@
+batch,released_at_batch,buffer_size,dropped_at_capacity,state,status,action
+0,0,0,0,0,evaluated,none
+1,1,0,0,0,evaluated,none
+2,2,40,0,1,evaluated,warning_started
+3,3,0,0,0,evaluated,recovered_without_update
+4,4,0,0,0,evaluated,none
+5,5,40,0,1,evaluated,warning_started
+6,6,0,0,0,evaluated,recovered_without_update
+7,7,0,0,0,evaluated,none

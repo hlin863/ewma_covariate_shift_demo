@@ -1,0 +1,2 @@
+batch,time,reason,version,added_samples,selected_trials,training_size_before,training_size_after,retrain_seconds
+7,79,confirmed_accuracy_drop,1,20,"[60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]",100,120,0.000580299998546252

@@ -1,0 +1,31 @@
+{
+  "dataset": "2b",
+  "subject": 3,
+  "run_id": "20261218T122058866370Z_ad92b136",
+  "classifier": "linear_svm",
+  "training_trials": 280,
+  "evaluation_trials": 320,
+  "feature_count": 20,
+  "accuracy": 0.571875,
+  "updates": 3,
+  "warning_events": 2,
+  "state_transitions": 3,
+  "pending_feedback_batches": 0,
+  "retrain_seconds": 0.007182999999713502,
+  "commit": "0991be2d8fb0cc5a1dab4383fa357048402d9f35",
+  "interpretation": "operational TWIN-ADAPT; feature-level replay",
+  "label_protocol": "official evaluation truth released to controller after full prediction batch",
+  "config": {
+    "batch_size": 40,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": 0,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "dataset_protocol": "2A: session I development/session II evaluation; 2B: sessions I-III development/IV-V evaluation"
+}
