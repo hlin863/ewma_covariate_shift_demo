@@ -26,11 +26,14 @@ def main(argv=None):
     parser.add_argument("--delta", type=float, default=0.85)
     parser.add_argument("--label-delay", type=int, default=0, help="-1 withholds labels entirely; units are batches")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--recency-half-life", type=float, default=None,
+                        help="Optional SVM forgetting half-life in replay trials")
     args = parser.parse_args(argv)
     config = TwinAdaptConfig(
         batch_size=args.batch_size, win_size=args.win_size,
         win_size_max=args.win_size_max, gamma=args.gamma, delta=args.delta,
         label_delay=None if args.label_delay == -1 else args.label_delay, seed=args.seed,
+        recency_half_life=args.recency_half_life,
     )
     destination, summary = run_bci_experiment(
         dataset=args.dataset, subject=args.subject, config=config,

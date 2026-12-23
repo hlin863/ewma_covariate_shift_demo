@@ -111,6 +111,7 @@ def _run(experiment, dataset, subject, args):
             win_size=args.window, win_size_max=args.max_window,
             gamma=args.gamma, delta=args.delta, label_delay=args.label_delay,
             seed=args.seed,
+            recency_half_life=getattr(args, "recency_half_life", None),
         )
         return run_bci_experiment(
             dataset=dataset, subject=subject, config=config,
@@ -126,6 +127,7 @@ def _run(experiment, dataset, subject, args):
             win_size=args.window, win_size_max=args.max_window,
             gamma=args.gamma, delta=args.delta, label_delay=args.label_delay,
             seed=args.seed,
+            recency_half_life=getattr(args, "recency_half_life", None),
         )
         return run_matched_bci_comparison(
             dataset=dataset, subject=subject, config=config,
@@ -141,6 +143,7 @@ def _run(experiment, dataset, subject, args):
     budgets = args.budgets_2a if dataset == "2a" else args.budgets_2b
     space = TwinAdaptSearchSpace(
         batch_size=batch_size, label_delay=args.label_delay, seed=args.seed,
+        recency_half_life=getattr(args, "recency_half_life", None),
     )
     return run_optimized_bci_experiment(
         dataset=dataset, subject=subject, search_space=space, budgets=budgets,
@@ -242,6 +245,8 @@ def parse_args(argv=None):
     parser.add_argument("--delta", type=float, default=0.85)
     parser.add_argument("--label-delay", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--recency-half-life", type=float, default=None,
+                        help="Optional SVM forgetting half-life in replay trials")
     parser.add_argument("--budgets-2a", nargs="+", type=int, default=[20, 40])
     parser.add_argument("--budgets-2b", nargs="+", type=int, default=[40, 80])
     parser.add_argument("--candidates", type=int, default=6)
@@ -250,6 +255,14 @@ def parse_args(argv=None):
     parser.add_argument("--beta", type=float, default=0.02)
     parser.add_argument("--reference-seconds", type=float, default=1.0)
     args = parser.parse_args(argv)
+    if args.recency_half_life is not None:
+        from math import isfinite
+        if not isfinite(args.recency_half_life) or args.recency_half_life <= 0:
+            parser.error("--recency-half-life must be finite and positive")
+        if args.output_root.resolve() == Path("outputs/experiments").resolve():
+            parser.error("Use a separate --output-root for recency experiments")
+        # Do not reuse older runs produced with a different weighting policy.
+        args.rerun = True
     if not all(1 <= subject <= 9 for subject in args.subjects):
         parser.error("subjects must be integers from 1 through 9")
     if not (0 < args.window < min(args.batch_size_2a, args.batch_size_2b)):

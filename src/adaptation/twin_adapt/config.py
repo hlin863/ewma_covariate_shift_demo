@@ -1,6 +1,7 @@
 """Configuration for operational TWIN-ADAPT."""
 
 from dataclasses import dataclass, asdict
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,9 @@ class TwinAdaptConfig:
 
     # Explicit algorithm interpretation
     algorithm_mode: str = "operational"
+
+    # Optional SVM forgetting half-life, measured in stream trials.
+    recency_half_life: float | None = None
 
     def __post_init__(self):
         for name in (
@@ -57,6 +61,11 @@ class TwinAdaptConfig:
 
         if not 0 <= self.seed < 2**32:
             raise ValueError("seed outside valid range")
+
+        if self.recency_half_life is not None and (
+            not isfinite(self.recency_half_life) or self.recency_half_life <= 0
+        ):
+            raise ValueError("recency_half_life must be finite and positive")
 
         if self.algorithm_mode != "operational":
             raise ValueError("Unsupported algorithm interpretation")

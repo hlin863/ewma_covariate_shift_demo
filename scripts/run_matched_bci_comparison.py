@@ -28,6 +28,8 @@ def main():
 
     parser.add_argument("--data-root", type=Path, default=Path("data/raw"))
 
+    parser.add_argument("--recency-half-life", type=float, default=None,
+                        help="Optional SVM forgetting half-life in replay trials")
     args = parser.parse_args()
 
     config = TwinAdaptConfig(
@@ -38,6 +40,7 @@ def main():
         delta=args.delta,
         label_delay=(None if args.label_delay == -1 else args.label_delay),
         seed=args.seed,
+        recency_half_life=args.recency_half_life,
     )
 
     destination, summary = run_matched_bci_comparison(

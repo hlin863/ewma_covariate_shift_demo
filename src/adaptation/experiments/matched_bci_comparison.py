@@ -82,10 +82,12 @@ def run_matched_bci_comparison(
     # STEP 2: Fit two independent SVMs from the same data.
     frozen_model = build_fresh_model(x_train, y_train, seed=config.seed)
 
-    adaptive_model = build_fresh_model(x_train, y_train, seed=config.seed)
+    adaptive_model = build_fresh_model(
+        x_train, y_train, seed=config.seed, recency_half_life=config.recency_half_life
+    )
 
     # STEP 3: Withhold feedback only for the frozen arm.
-    frozen_config = replace(config, label_delay=None)
+    frozen_config = replace(config, label_delay=None, recency_half_life=None)
 
     frozen_result = adapt_model(
         make_bci_dataflow(x_eval, batch_size=config.batch_size),

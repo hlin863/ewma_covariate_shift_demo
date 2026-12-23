@@ -50,7 +50,9 @@ def run_bci_experiment(
         raise ValueError("Development/evaluation feature dimensions differ")
     if len(x_eval) != len(y_eval) or len(x_train) != len(y_train):
         raise ValueError("Features and official labels are not aligned")
-    model = LinearSVMClassifier(random_state=config.seed).fit(x_train, y_train)
+    model = LinearSVMClassifier(
+        random_state=config.seed, recency_half_life=config.recency_half_life
+    ).fit(x_train, y_train)
     stream = make_bci_dataflow(x_eval, batch_size=config.batch_size)
     result = adapt_model(stream, model, config=config, evaluation_labels=y_eval)
 
@@ -74,7 +76,8 @@ def run_bci_experiment(
         revision = "unavailable"
     summary = {
         "dataset": dataset, "subject": subject, "run_id": run_id,
-        "classifier": "linear_svm", "training_trials": int(len(x_train)),
+        "classifier": "linear_svm" if config.recency_half_life is None else "recency_weighted_svm",
+        "training_trials": int(len(x_train)),
         "evaluation_trials": int(len(x_eval)), "feature_count": int(x_eval.shape[1]),
         "accuracy": float(result.accuracy), "updates": result.update_count,
         "warning_events": int((
@@ -147,6 +150,7 @@ def run_optimized_bci_experiment(
     model = build_fresh_model(
         prepared.development.x_train, prepared.development.y_train,
         seed=best_config.seed,
+        recency_half_life=best_config.recency_half_life,
     )
     stream = make_bci_dataflow(
         prepared.x_evaluation, batch_size=best_config.batch_size,
@@ -176,6 +180,7 @@ def run_optimized_bci_experiment(
         "batch_size": search_space.batch_size,
         "label_delay": search_space.label_delay,
         "seed": search_space.seed,
+        "recency_half_life": search_space.recency_half_life,
     })
     save_json("objective_config.json", asdict(objective))
     save_json("best_config.json", best_config.snapshot())

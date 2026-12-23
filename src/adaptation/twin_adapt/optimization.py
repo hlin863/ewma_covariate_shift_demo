@@ -60,6 +60,7 @@ class TwinAdaptSearchSpace:
     batch_size: int = 40
     label_delay: int | None = 0
     seed: int = 42
+    recency_half_life: float | None = None
 
 
 def sample_valid_configs(
@@ -99,6 +100,7 @@ def sample_valid_configs(
                 delta=delta,
                 label_delay=config_space.label_delay,
                 seed=config_space.seed,
+                recency_half_life=config_space.recency_half_life,
             )
 
         except ValueError:
@@ -259,7 +261,8 @@ def optimize_adaptation(
 
         for candidate in candidates:
             model = build_fresh_model(
-                development_data.x_train, development_data.y_train, seed=candidate.seed
+                development_data.x_train, development_data.y_train, seed=candidate.seed,
+                recency_half_life=candidate.recency_half_life,
             )
             stream, labels = make_validation_stream(
                 development_data.x_validation,

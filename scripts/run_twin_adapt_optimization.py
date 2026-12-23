@@ -32,12 +32,15 @@ def main(argv=None):
     parser.add_argument("--alpha", type=float, default=0.2)
     parser.add_argument("--beta", type=float, default=0.02)
     parser.add_argument("--reference-seconds", type=float, default=1.0)
+    parser.add_argument("--recency-half-life", type=float, default=None,
+                        help="Optional SVM forgetting half-life in replay trials")
     args = parser.parse_args(argv)
 
     space = TwinAdaptSearchSpace(
         batch_size=args.batch_size,
         label_delay=None if args.label_delay == -1 else args.label_delay,
         seed=args.seed,
+        recency_half_life=args.recency_half_life,
     )
     objective = CostObjectiveConfig(
         alpha=args.alpha, beta=args.beta,

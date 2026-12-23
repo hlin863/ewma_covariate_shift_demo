@@ -23,8 +23,10 @@ from sklearn.tree import DecisionTreeClassifier as SKDecisionTreeClassifier
 ArrayLike = np.ndarray
 
 
-def build_fresh_model(x_train, y_train, seed=42):
-    return LinearSVMClassifier(random_state=seed).fit(x_train, y_train)
+def build_fresh_model(x_train, y_train, seed=42, *, recency_half_life=None):
+    return LinearSVMClassifier(
+        random_state=seed, recency_half_life=recency_half_life
+    ).fit(x_train, y_train)
 
 
 class Classifier(Protocol):
@@ -91,13 +93,20 @@ class LinearSVMClassifier:
     c: float = 1.0
     class_weight: str | dict | None = None
     random_state: int | None = 42
+    recency_half_life: float | None = None
     _model: SVC = field(init=False, repr=False)
     _training_features: np.ndarray | None = field(default=None, init=False, repr=False)
     _training_labels: np.ndarray | None = field(default=None, init=False, repr=False)
+    _training_trial_indices: np.ndarray | None = field(default=None, init=False, repr=False)
+    _sample_weights: np.ndarray | None = field(default=None, init=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.c <= 0.0:
             raise ValueError("c must be positive.")
+        if self.recency_half_life is not None and (
+            not np.isfinite(self.recency_half_life) or self.recency_half_life <= 0
+        ):
+            raise ValueError("recency_half_life must be finite and positive")
         self._model = self._new_model()
 
     def _new_model(self) -> SVC:
@@ -136,7 +145,20 @@ class LinearSVMClassifier:
             raise RuntimeError("Classifier has not been fitted.")
         return self._training_labels.copy()
 
-    def fit(self, features: ArrayLike, labels: ArrayLike) -> "LinearSVMClassifier":
+    @property
+    def training_trial_indices(self) -> np.ndarray:
+        self._require_fitted()
+        return self._training_trial_indices.copy()
+
+    @property
+    def sample_weights(self) -> np.ndarray:
+        self._require_fitted()
+        return self._sample_weights.copy()
+
+    def fit(
+        self, features: ArrayLike, labels: ArrayLike, *,
+        trial_indices: ArrayLike | None = None, current_time: int = -1,
+    ) -> "LinearSVMClassifier":
         x = _as_2d_features(features, name="features")
         y = _as_1d_labels(labels, name="labels")
         if x.shape[0] != y.size:
@@ -146,10 +168,28 @@ class LinearSVMClassifier:
         if np.unique(y).size < 2:
             raise ValueError("Linear SVM training requires at least two classes.")
 
-        self._model = self._new_model()
-        self._model.fit(x, y, sample_weight=weights)
+        # All calibration samples share the pre-stream timestamp -1.
+        times = (np.full(y.size, -1, dtype=int) if trial_indices is None
+                 else np.asarray(trial_indices))
+        if times.shape != (y.size,) or times.dtype.kind not in "iu":
+            raise ValueError("One integer trial index is required per observation")
+        if np.any(times < -1):
+            raise ValueError("Trial indices must be -1 (calibration) or nonnegative")
+        streamed = times[times >= 0]
+        if len(np.unique(streamed)) != len(streamed):
+            raise ValueError("Duplicate stream trial indices")
+        weights = calculate_recency_weights(times, current_time, self.recency_half_life)
+
+        model = self._new_model()
+        if self.recency_half_life is None:
+            model.fit(x, y)
+        else:
+            model.fit(x, y, sample_weight=weights)
+        self._model = model
         self._training_features = x.copy()
         self._training_labels = y.copy()
+        self._training_trial_indices = times.copy()
+        self._sample_weights = weights.copy()
         return self
 
     def predict(self, features: ArrayLike) -> np.ndarray:
@@ -183,6 +223,9 @@ class LinearSVMClassifier:
         self,
         new_features: ArrayLike,
         new_labels: ArrayLike,
+        *,
+        trial_indices: ArrayLike | None = None,
+        current_time: int | None = None,
     ) -> "LinearSVMClassifier":
         """Append labelled observations and rebuild the linear SVM."""
 
@@ -197,7 +240,16 @@ class LinearSVMClassifier:
 
         x = np.vstack([self._training_features, x_new])
         y = np.concatenate([self._training_labels, y_new])
-        return self.fit(x, y)
+        if self.recency_half_life is None:
+            return self.fit(x, y)
+        if trial_indices is None or current_time is None:
+            raise ValueError("Recency-weighted retraining requires trial indices and current time")
+        t_new = np.asarray(trial_indices)
+        if (t_new.shape != (y_new.size,) or t_new.dtype.kind not in "iu"
+                or np.any(t_new < 0)):
+            raise ValueError("New observations require nonnegative integer trial indices")
+        times = np.concatenate([self._training_trial_indices, t_new])
+        return self.fit(x, y, trial_indices=times, current_time=current_time)
 
     def _require_fitted(self) -> None:
         if not self.is_fitted:
@@ -228,17 +280,6 @@ class KNNClassifier:
     _model: SKKNeighborsClassifier = field(init=False, repr=False)
     _training_features: np.ndarray | None = field(default=None, init=False, repr=False)
     _training_labels: np.ndarray | None = field(default=None, init=False, repr=False)
-    recency_half_life: float | None = None
-    _training_trial_indices: np.ndarray | None = field(
-        default=None,
-        init=False,
-        repr=False
-    )
-    _sample_weights: np.ndarray | None = field(
-        default=None,
-        init=False,
-        repr=False
-    )
 
     def __post_init__(self) -> None:
         if self.n_neighbors < 1:
@@ -291,63 +332,19 @@ class KNNClassifier:
         self._require_fitted()
         return np.asarray(self._model.classes_).copy()
 
-    def fit(
-        self,
-        features: ArrayLike,
-        labels: ArrayLike,
-        *,
-        trial_indices: ArrayLike | None = None,
-        current_time: int = -1,
-    ) -> "LinearSVMClassifier":
-
+    def fit(self, features: ArrayLike, labels: ArrayLike) -> "KNNClassifier":
         x = _as_2d_features(features, name="features")
         y = _as_1d_labels(labels, name="labels")
-
         if x.shape[0] != y.size:
             raise ValueError(
-                "Features and labels must contain "
-                "the same number of samples."
+                "features and labels must contain the same number of samples."
             )
-
         if np.unique(y).size < 2:
-            raise ValueError(
-                "Linear SVM training requires at least two classes."
-            )
-
-        # Initial calibration data share timestamp -1.
-        if trial_indices is None:
-            times = np.full(len(y), -1, dtype=int)
-        else:
-            times = np.asarray(trial_indices)
-
-        if times.shape != (len(y),):
-            raise ValueError(
-                "Each training observation needs one trial index."
-            )
-
-        # Calculate recency weights.
-        weights = calculate_recency_weights(
-            trial_indices=times,
-            current_time=current_time,
-            half_life=self.recency_half_life,
-        )
-
-        if np.any(weights <= 0):
-            raise ValueError("Recency weights must remain positive")
-
-        model = self._new_model()
-
-        if self.recency_half_life is None:
-            model.fit(x, y)
-        else:
-            model.fit(x, y, sample_weight=weights)
-
-        self._model = model
+            raise ValueError("KNN training requires at least two classes.")
+        self._model = self._new_model(min(self.n_neighbors, int(x.shape[0])))
+        self._model.fit(x, y)
         self._training_features = x.copy()
         self._training_labels = y.copy()
-        self._training_trial_indices = times.copy()
-        self._sample_weights = weights.copy()
-
         return self
 
     def predict(self, features: ArrayLike) -> np.ndarray:

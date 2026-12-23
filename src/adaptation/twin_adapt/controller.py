@@ -63,7 +63,12 @@ def adapt_model(dataflow: Iterable[BCIBatch], model: object, *,
         x_new, y_new, selected = buffer.arrays()
         before = int(model.training_size)
         started = perf_counter()
-        model.append_and_retrain(x_new, y_new)
+        if getattr(model, "recency_half_life", None) is not None:
+            model.append_and_retrain(
+                x_new, y_new, trial_indices=selected, current_time=last_time
+            )
+        else:
+            model.append_and_retrain(x_new, y_new)
         elapsed = perf_counter() - started
         version += 1
         updates.append(dict(batch=batch.batch_index, time=int(batch.times[-1]),
@@ -71,6 +76,15 @@ def adapt_model(dataflow: Iterable[BCIBatch], model: object, *,
                             selected_trials=selected, training_size_before=before,
                             training_size_after=int(model.training_size),
                             retrain_seconds=elapsed))
+        if getattr(model, "recency_half_life", None) is not None:
+            weights = model.sample_weights
+            updates[-1].update(
+                retrain_at_trial=last_time,
+                recency_half_life=model.recency_half_life,
+                min_sample_weight=float(weights.min()),
+                max_sample_weight=float(weights.max()),
+                effective_sample_size=float((weights / weights.sum()) @ (weights / weights.sum())) ** -1,
+            )
         buffer.clear()
 
     def release(item: _PendingFeedback, release_batch: int) -> None:
