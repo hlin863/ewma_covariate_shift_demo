@@ -1,0 +1,32 @@
+{
+  "dataset": "2a",
+  "subject": 7,
+  "run_id": "20261223T123240122623Z_0bdab22b",
+  "classifier": "recency_weighted_svm",
+  "training_trials": 100,
+  "evaluation_trials": 144,
+  "feature_count": 20,
+  "accuracy": 0.8194444444444444,
+  "updates": 5,
+  "warning_events": 6,
+  "state_transitions": 5,
+  "pending_feedback_batches": 0,
+  "retrain_seconds": 0.01140260000283888,
+  "commit": "ed45a23de27a69cc6af29ec084632d6f3f0dec4d",
+  "interpretation": "operational TWIN-ADAPT; feature-level replay",
+  "label_protocol": "official evaluation truth released to controller after full prediction batch",
+  "config": {
+    "batch_size": 10,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": 0,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "recency_half_life": 80.0,
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "dataset_protocol": "2A: session I development/session II evaluation; 2B: sessions I-III development/IV-V evaluation"
+}

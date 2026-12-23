@@ -1,0 +1,2 @@
+batch,time,reason,version,added_samples,selected_trials,training_size_before,training_size_after,retrain_seconds,retrain_at_trial,recency_half_life,min_sample_weight,max_sample_weight,effective_sample_size
+7,79,confirmed_accuracy_drop,1,20,"[60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]",100,120,0.001109099999666796,79,80.0,0.5,1.0,111.40320056724313

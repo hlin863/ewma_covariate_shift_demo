@@ -1,0 +1,32 @@
+{
+  "run_id": "20261223T123518603314Z_73399bc8",
+  "dataset": "2a",
+  "subject": 2,
+  "accuracy": 0.5833333333333334,
+  "updates": 3,
+  "retrain_seconds": 0.009518699998807278,
+  "search_seconds": 0.08767550000084157,
+  "candidate_evaluations": 8,
+  "best_config": {
+    "batch_size": 10,
+    "win_size": 5,
+    "win_size_max": 160,
+    "gamma": 0.97,
+    "delta": 0.85,
+    "label_delay": 0,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "recency_half_life": 80.0,
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "objective_config": {
+    "alpha": 0.2,
+    "beta": 0.02,
+    "reference_seconds": 1.0
+  },
+  "training_trials": 100,
+  "validation_trials": 44,
+  "evaluation_trials": 144,
+  "interpretation": "operational TWIN-ADAPT; development-only configuration search"
+}

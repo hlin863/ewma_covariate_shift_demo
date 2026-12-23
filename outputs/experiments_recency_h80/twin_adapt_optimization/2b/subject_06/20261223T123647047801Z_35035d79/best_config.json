@@ -1,0 +1,13 @@
+{
+  "batch_size": 40,
+  "win_size": 10,
+  "win_size_max": 160,
+  "gamma": 0.97,
+  "delta": 0.8,
+  "label_delay": 0,
+  "seed": 42,
+  "algorithm_mode": "operational",
+  "recency_half_life": 80.0,
+  "max_window_unit": "trials",
+  "label_delay_unit": "batches"
+}

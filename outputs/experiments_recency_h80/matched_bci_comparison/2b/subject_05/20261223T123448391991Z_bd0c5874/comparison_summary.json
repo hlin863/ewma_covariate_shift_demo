@@ -1,0 +1,43 @@
+{
+  "dataset": "2b",
+  "subject": 5,
+  "seed": 42,
+  "data_fingerprint": "5909652a6d50c4cc00c0b3461fb82e4011feaf497fdeec7dfbe3ad9a98845927",
+  "training_trials": 294,
+  "evaluation_trials": 320,
+  "frozen_accuracy": 0.89375,
+  "adaptive_accuracy": 0.890625,
+  "accuracy_difference_pp": -0.31250000000000444,
+  "frozen_updates": 0,
+  "adaptive_updates": 1,
+  "adaptive_retrain_seconds": 0.004166700000496348,
+  "adaptive_config": {
+    "batch_size": 40,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": 0,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "recency_half_life": 80.0,
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "frozen_config": {
+    "batch_size": 40,
+    "win_size": 5,
+    "win_size_max": 120,
+    "gamma": 0.95,
+    "delta": 0.85,
+    "label_delay": null,
+    "seed": 42,
+    "algorithm_mode": "operational",
+    "recency_half_life": null,
+    "max_window_unit": "trials",
+    "label_delay_unit": "batches"
+  },
+  "comparison": "matched_frozen_vs_accuracy_triggered",
+  "evaluation_type": "offline_feature_level_replay",
+  "commit": "ed45a23de27a69cc6af29ec084632d6f3f0dec4d"
+}
