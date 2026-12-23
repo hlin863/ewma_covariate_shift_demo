@@ -8,6 +8,10 @@ run with alternative models.
 
 from __future__ import annotations
 
+from src.adaptation.recency_weights import (
+    calculate_recency_weights
+)
+
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -143,7 +147,7 @@ class LinearSVMClassifier:
             raise ValueError("Linear SVM training requires at least two classes.")
 
         self._model = self._new_model()
-        self._model.fit(x, y)
+        self._model.fit(x, y, sample_weight=weights)
         self._training_features = x.copy()
         self._training_labels = y.copy()
         return self
@@ -224,6 +228,17 @@ class KNNClassifier:
     _model: SKKNeighborsClassifier = field(init=False, repr=False)
     _training_features: np.ndarray | None = field(default=None, init=False, repr=False)
     _training_labels: np.ndarray | None = field(default=None, init=False, repr=False)
+    recency_half_life: float | None = None
+    _training_trial_indices: np.ndarray | None = field(
+        default=None,
+        init=False,
+        repr=False
+    )
+    _sample_weights: np.ndarray | None = field(
+        default=None,
+        init=False,
+        repr=False
+    )
 
     def __post_init__(self) -> None:
         if self.n_neighbors < 1:
@@ -276,19 +291,63 @@ class KNNClassifier:
         self._require_fitted()
         return np.asarray(self._model.classes_).copy()
 
-    def fit(self, features: ArrayLike, labels: ArrayLike) -> "KNNClassifier":
+    def fit(
+        self,
+        features: ArrayLike,
+        labels: ArrayLike,
+        *,
+        trial_indices: ArrayLike | None = None,
+        current_time: int = -1,
+    ) -> "LinearSVMClassifier":
+
         x = _as_2d_features(features, name="features")
         y = _as_1d_labels(labels, name="labels")
+
         if x.shape[0] != y.size:
             raise ValueError(
-                "features and labels must contain the same number of samples."
+                "Features and labels must contain "
+                "the same number of samples."
             )
+
         if np.unique(y).size < 2:
-            raise ValueError("KNN training requires at least two classes.")
-        self._model = self._new_model(min(self.n_neighbors, int(x.shape[0])))
-        self._model.fit(x, y)
+            raise ValueError(
+                "Linear SVM training requires at least two classes."
+            )
+
+        # Initial calibration data share timestamp -1.
+        if trial_indices is None:
+            times = np.full(len(y), -1, dtype=int)
+        else:
+            times = np.asarray(trial_indices)
+
+        if times.shape != (len(y),):
+            raise ValueError(
+                "Each training observation needs one trial index."
+            )
+
+        # Calculate recency weights.
+        weights = calculate_recency_weights(
+            trial_indices=times,
+            current_time=current_time,
+            half_life=self.recency_half_life,
+        )
+
+        if np.any(weights <= 0):
+            raise ValueError("Recency weights must remain positive")
+
+        model = self._new_model()
+
+        if self.recency_half_life is None:
+            model.fit(x, y)
+        else:
+            model.fit(x, y, sample_weight=weights)
+
+        self._model = model
         self._training_features = x.copy()
         self._training_labels = y.copy()
+        self._training_trial_indices = times.copy()
+        self._sample_weights = weights.copy()
+
         return self
 
     def predict(self, features: ArrayLike) -> np.ndarray:
