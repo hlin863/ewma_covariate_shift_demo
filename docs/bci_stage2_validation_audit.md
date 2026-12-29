@@ -81,3 +81,65 @@ controlled no-change/known-change streams and evaluate once on held-out data.
 The predictive training-reference variant is not an exact reconstruction of
 the time-resolved CSP window in Sec. 4.3. No detector uses published counts
 for fitting or candidate selection.
+
+## Generated visualisations and reproducible cohort tests
+
+The saved figures in [stage2_archive](../outputs/figures/stage2_archive/) cover
+all 18 subjects in the archived Table 1 comparison, the complete 243-run
+Dataset 2B control-limit sensitivity archive, and six separate exploratory
+EEG event archives. The fifth figure compares two historical count campaigns
+without assuming their settings were controlled. Regenerate these figures
+from the repository's saved files without the raw GDF recordings:
+
+```powershell
+python -m scripts.plot_stage2_audit --archive-root . --output-dir outputs/figures/stage2_archive
+```
+
+A fresh test of the branch on saved multivariate data is also available in
+[stage2_saved_synthetic_smoke](../outputs/experiments/stage2_saved_synthetic_smoke/).
+These are the tracked synthetic D3/D4 streams, not EEG: PCA is fitted on
+each first regime (100 observations), the remaining 200 observations are
+transformed, and the saved Stage-I warning trace is held fixed for every
+candidate. Seven candidates per stream are applicable at d=10. No historical
+archive is overwritten. To repeat, use a new directory:
+
+```powershell
+python -m scripts.run_saved_stage2_validation_smoke --output-dir outputs/experiments/stage2_saved_synthetic_repeat
+python -m unittest discover -s tests/reporting -p test_stage2_audit_figures.py
+python -m unittest discover -s tests/detection/stage2 -p test_stage2_comparison.py
+```
+
+The reporting regression includes 18 independently simulated subjects and
+all eight configurations at d=20 (144 subject/candidate rows); these are
+software tests, not real EEG findings. Archived EEG count CSVs lack the
+per-trial multivariate features needed to repeat the new Hotelling tests.
+
+### Full EEG cohort run
+
+With the raw datasets present, execute all nine subjects in both datasets:
+
+```powershell
+python -m scripts.run_bci_table1_reproduction `
+  --data-2a data/raw/bci_competition_iv_2a `
+  --labels-2a data/raw/bci_competition_iv_2a_labels `
+  --data-2b data/raw/bci_competition_iv_2b `
+  --subjects 1 2 3 4 5 6 7 8 9 `
+  --validation-mode paper_two_sample `
+  --pca-components all `
+  --validation-window-size 10 `
+  --minimum-alarm-gap 0 `
+  --stage2-audit-root outputs/experiments/stage2_audit_full_cohort
+```
+
+The runner now automatically saves four PNG and SVG figures plus a
+visualisation_summary.csv under `stage2_audit_full_cohort/figures/`. They
+show outcomes, subject-level coverage, fixed-H feasibility, and coverage
+versus delay. To re-render from a completed run:
+
+```powershell
+python -m scripts.plot_stage2_audit --audit-root outputs/experiments/stage2_audit_full_cohort
+```
+
+The saved archive and synthetic replay figures were generated during branch
+development; the new raw-EEG cohort run has not yet been executed because
+the original GDF data are not tracked in the repository.

@@ -531,6 +531,9 @@ def main() -> None:
         totals["confirmed_per_tested"] = totals["confirmed"] / totals["tested"].replace(0, np.nan)
         totals["confirmed_per_warning"] = totals["confirmed"] / totals["warnings"].replace(0, np.nan)
         totals.to_csv(args.stage2_audit_root / "cohort_summary.csv", index=False)
+        from src.reporting.stage2_audit_figures import render_audit_figures
+        render_audit_figures(args.stage2_audit_root)
+        print(f"Audit figures: {args.stage2_audit_root / 'figures'}")
     markdown = paper_style_markdown(rows)
     paper_table = paper_style_dataframe(rows)
     comparison = comparison_dataframe(rows)

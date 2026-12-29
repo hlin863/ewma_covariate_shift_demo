@@ -1,0 +1,27 @@
+{
+  "evidence": "synthetic software replay, not EEG or exact paper replication",
+  "runs": [
+    {
+      "stream": "d3",
+      "training": 100,
+      "evaluation": 200,
+      "d": 10,
+      "warnings": 104,
+      "alpha": 0.05,
+      "covariance_method": "empirical",
+      "stage1": "archived trace, restricted to evaluation",
+      "pca": "new full PCA fit on first regime"
+    },
+    {
+      "stream": "d4",
+      "training": 100,
+      "evaluation": 200,
+      "d": 10,
+      "warnings": 109,
+      "alpha": 0.05,
+      "covariance_method": "empirical",
+      "stage1": "archived trace, restricted to evaluation",
+      "pca": "new full PCA fit on first regime"
+    }
+  ]
+}
