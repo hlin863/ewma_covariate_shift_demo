@@ -56,6 +56,7 @@ class CSEConfig:
     stage1_mode: str = "pc1_univariate"
     multivariate_control_limit: float = 5.991
     multivariate_alpha: float = 0.05
+    report_infeasible_stage2: bool = False
 
     def __post_init__(self) -> None:
         if self.lambda_override is not None and not 0.0 < self.lambda_override <= 1.0:
@@ -322,10 +323,13 @@ def run_cse(
         )
     )
 
-    _validate_stage2_feasibility(
-        cse_config,
-        n_features=pca_result.n_components,
-    )
+    # Strict by default; diagnostic sweeps must retain Stage-I traces even
+    # when every Stage-II test is dimensionally ineligible.
+    if not cse_config.report_infeasible_stage2:
+        _validate_stage2_feasibility(
+            cse_config,
+            n_features=pca_result.n_components,
+        )
     ewma_training_result, effective_lambda, warning_results = _run_cse_warning_stage(
         training_signal=training_signal,
         testing_signal=testing_signal,
@@ -376,3 +380,4 @@ def _validate_stage2_feasibility(
             "Reduce PCA dimensions or increase "
             "the validation window sizes."
         )
+

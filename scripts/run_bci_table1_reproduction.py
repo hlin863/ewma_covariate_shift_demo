@@ -2,7 +2,12 @@
 
 from argparse import ArgumentParser, ArgumentTypeError
 from pathlib import Path
+import hashlib
+import json
 import sys
+
+import numpy as np
+import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -29,6 +34,10 @@ from src.bci.datasets.dataset2b import (
     prepare_cse_uael_2019_protocol,
 )
 from src.detection import CSEConfig, run_cse
+from src.detection.stage2.comparison import compare_stage2
+from src.bci.datasets.dataset2a.validation_calibration import (
+    calibrate_stage1_control_limit_from_validation,
+)
 from src.reporting.table1 import (
     Table1Row,
     comparison_dataframe,
@@ -148,6 +157,14 @@ def _parse_args():
     )
     parser.add_argument("--validation-window-size", type=int, default=10)
     parser.add_argument(
+        "--report-infeasible-stage2", action="store_true",
+        help="Diagnostic only: retain Stage-I and mark ineligible Stage-II warnings instead of failing early.",
+    )
+    parser.add_argument(
+        "--stage2-audit-root", type=Path, default=None,
+        help="New directory for matched Stage-II candidates on one frozen PCA/warning trace per subject.",
+    )
+    parser.add_argument(
         "--minimum-alarm-gap",
         type=int,
         default=None,
@@ -212,6 +229,10 @@ def _parse_args():
         ),
     )
     parser.add_argument(
+        "--calibrate-2b-control-limit-from-validation", action="store_true",
+        help="Apply the existing development-validation L calibration to Dataset 2B (no evaluation data).",
+    )
+    parser.add_argument(
         "--validation-false-alarm-rate",
         type=_fraction,
         default=0.05,
@@ -249,6 +270,39 @@ def _save_subject_events(args, dataset: str, subject_id: str, cse_result) -> Non
     cse_result.validation_results.to_csv(
         destination / f"{subject_id}_stage2.csv", index=False
     )
+
+
+def _save_stage2_audit(args, dataset, subject, result, times, effective_l) -> None:
+    if args.stage2_audit_root is None:
+        return
+    destination = args.stage2_audit_root / dataset / subject
+    destination.mkdir(parents=True, exist_ok=False)
+    training = result.pca_result.training_transformed
+    testing = result.testing_transformed
+    audit = compare_stage2(training, testing, times, result.warning_results,
+                           alpha=args.alpha, covariance_method="empirical")
+    audit.summary.assign(dataset=dataset, subject=subject).to_csv(
+        destination / "summary.csv", index=False)
+    audit.events.to_csv(destination / "events.csv", index=False)
+    result.warning_results.to_csv(destination / "stage1.csv", index=False)
+
+    def fingerprint(values):
+        array = np.ascontiguousarray(values)
+        return hashlib.sha256(str((array.shape, array.dtype)).encode()
+                              + array.tobytes()).hexdigest()
+
+    config = {
+        "dataset": dataset, "subject": subject, "effective_lambda": result.effective_lambda,
+        "effective_L": effective_l, "effective_pca_dimension": result.pca_result.n_components,
+        "training_pca_sha256": fingerprint(training), "testing_pca_sha256": fingerprint(testing),
+        "times_sha256": fingerprint(times), "alpha": args.alpha,
+        "variance_smoothing": args.variance_smoothing, "variance_update_mode": args.variance_update_mode,
+        "ewma_initialization": "training_mean",
+        "audit_minimum_alarm_gap": 0, "audit_covariance_method": "empirical",
+        "audit_regularization": 1e-6, "adaptive_target_df2": 10,
+        "interpretation": "Matched descriptive alternatives; not calibrated detection accuracy.",
+    }
+    (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 
 
 def _run_2a(args, subject: int) -> Table1Row:
@@ -318,8 +372,11 @@ def _run_2a(args, subject: int) -> Table1Row:
             args.calibrate_control_limit_from_validation
         ),
         validation_false_alarm_rate=args.validation_false_alarm_rate,
+        report_infeasible_stage2=(args.report_infeasible_stage2 or args.stage2_audit_root is not None),
     )
     _save_subject_events(args, "2a", result.subject, result.cse_result)
+    _save_stage2_audit(args, "2a", result.subject, result.cse_result,
+                       pipeline.testing.times, result.selected_control_limit_multiplier)
     # Stage-II diagnostics for Dataset 2A
     _print_stage2_diagnostics(
         result.subject,
@@ -380,6 +437,18 @@ def _run_2b(args, subject: int) -> Table1Row:
     covariance_method = (
         "empirical" if args.validation_mode == "paper_two_sample" else "shrinkage"
     )
+    selected_l = args.control_limit_multiplier
+    if args.calibrate_2b_control_limit_from_validation:
+        calibration = calibrate_stage1_control_limit_from_validation(
+            pipeline.training.features, pipeline.validation.features,
+            lambda_value=published_lambda, pca_components=args.pca_components,
+            variance_smoothing=args.variance_smoothing,
+            variance_update_mode=args.variance_update_mode,
+            target_false_alarm_rate=args.validation_false_alarm_rate,
+        )
+        selected_l = calibration.control_limit_multiplier
+        print(f"{subject_id}: Lval={selected_l:.3f}, "
+              f"valTail={calibration.observed_exceedance_rate:.3f}")
     cse_result = run_cse(
         training_features=pipeline.training.features,
         testing_features=pipeline.evaluation.features,
@@ -388,7 +457,7 @@ def _run_2b(args, subject: int) -> Table1Row:
             pca_components=args.pca_components,
             lambda_override=published_lambda,
             variance_smoothing=args.variance_smoothing,
-            control_limit_multiplier=args.control_limit_multiplier,
+            control_limit_multiplier=selected_l,
             variance_update_mode=args.variance_update_mode,
             ewma_initialization="training_mean",
             validation_mode=args.validation_mode,
@@ -397,10 +466,12 @@ def _run_2b(args, subject: int) -> Table1Row:
             validation_alpha=args.alpha,
             covariance_method=covariance_method,
             minimum_alarm_gap=args.minimum_alarm_gap,
+            report_infeasible_stage2=(args.report_infeasible_stage2 or args.stage2_audit_root is not None),
         ),
     )
 
     _save_subject_events(args, "2b", subject_id, cse_result)
+    _save_stage2_audit(args, "2b", subject_id, cse_result, pipeline.evaluation.times, selected_l)
     # Stage-II diagnostics for Dataset 2B
     _print_stage2_diagnostics(
         subject_id,
@@ -432,11 +503,34 @@ def _run_2b(args, subject: int) -> Table1Row:
 
 def main() -> None:
     args = _parse_args()
+    if args.stage2_audit_root is not None:
+        args.stage2_audit_root.mkdir(parents=True, exist_ok=False)
+        # Avoid overwriting the historical Table 1 archives by default.
+        if args.markdown_output == Path("outputs/metrics/bci_table1_reproduction.md"):
+            args.markdown_output = args.stage2_audit_root / "table1.md"
+        if args.comparison_output == Path("outputs/metrics/bci_table1_comparison.csv"):
+            args.comparison_output = args.stage2_audit_root / "table1_comparison.csv"
+        (args.stage2_audit_root / "arguments.json").write_text(
+            json.dumps(vars(args), default=str, indent=2) + "\n", encoding="utf-8")
     rows: list[Table1Row] = []
     for subject in args.subjects:
         rows.append(_run_2a(args, subject))
         rows.append(_run_2b(args, subject))
 
+    if args.stage2_audit_root is not None:
+        summaries = pd.concat(
+            [pd.read_csv(path) for path in sorted(args.stage2_audit_root.glob("*/*/summary.csv"))],
+            ignore_index=True,
+        )
+        summaries.to_csv(args.stage2_audit_root / "subject_summary.csv", index=False)
+        totals = summaries.groupby(["dataset", "candidate"], as_index=False)[
+            ["warnings", "tested", "confirmed", "nonconfirmed_tests",
+             "insufficient_df", "insufficient_reference", "pending", "other_untested"]
+        ].sum()
+        totals["tested_per_warning"] = totals["tested"] / totals["warnings"].replace(0, np.nan)
+        totals["confirmed_per_tested"] = totals["confirmed"] / totals["tested"].replace(0, np.nan)
+        totals["confirmed_per_warning"] = totals["confirmed"] / totals["warnings"].replace(0, np.nan)
+        totals.to_csv(args.stage2_audit_root / "cohort_summary.csv", index=False)
     markdown = paper_style_markdown(rows)
     paper_table = paper_style_dataframe(rows)
     comparison = comparison_dataframe(rows)
@@ -479,3 +573,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

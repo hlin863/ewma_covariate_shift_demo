@@ -186,7 +186,7 @@ def validate_paper_two_sample_alarms(
             "hotelling_t_squared": np.nan,
             "f_statistic": np.nan,
             "degrees_of_freedom_1": int(observations.shape[1]),
-            "degrees_of_freedom_2": np.nan,
+            "degrees_of_freedom_2": 2 * window_size - observations.shape[1] - 1,
             "critical_value": np.nan,
             "p_value": np.nan,
             "status": None,
@@ -257,3 +257,4 @@ def validate_paper_two_sample_alarms(
         last_evaluated_index = alarm_index
 
     return pd.DataFrame.from_records(records, columns=columns)
+
