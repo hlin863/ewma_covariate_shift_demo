@@ -1,0 +1,53 @@
+{
+    "dataset": "2a",
+    "subject": 1,
+    "seed": 42,
+    "accuracy": 0.6319444444444444,
+    "balanced_accuracy": 0.6319444444444444,
+    "confusion_matrix": [
+        [
+            41,
+            31
+        ],
+        [
+            22,
+            50
+        ]
+    ],
+    "training_trials": 100,
+    "validation_trials": 44,
+    "evaluation_trials": 144,
+    "sampling_frequency": 250.0,
+    "channel_names": [
+        "C3",
+        "FC3",
+        "CP3",
+        "C5",
+        "C1",
+        "C4",
+        "FC4",
+        "CP4",
+        "C2",
+        "C6"
+    ],
+    "model_config": {
+        "n_channels": 10,
+        "n_samples": 750,
+        "n_classes": 2,
+        "temporal_filters": 8,
+        "short_kernel": 33,
+        "long_kernel": 65,
+        "depth_multiplier": 2,
+        "separable_kernel": 15,
+        "dropout": 0.25,
+        "pooled_bins": 4
+    },
+    "training_config": {
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 16,
+        "max_epochs": 150,
+        "patience": 15,
+        "seed": 42
+    }
+}
