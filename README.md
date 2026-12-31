@@ -537,3 +537,16 @@ The repository covers signal processing, feature extraction, CSE warning, Stage-
 ## Hotelling / GPR / kernel diagnostic extension
 
 The opt-in Stage-II variant preserves paper reproduction and adds separate MMD and GPR uncertainty evidence. Open `/results/gpr-kernel` in the Flask dashboard, or run `python -m scripts.run_gpr_kernel_validation --all-scenarios`. See [the method, integration points and validation limits](docs/gpr_kernel_validation.md).
+
+
+## Frozen temporal-spatial CNN: full BCI 2A/2B benchmark
+
+The CNN benchmark supports subject-specific, cross-session binary classification,
+timestamped run evidence, automatic PNG/SVG figures and a cohort coverage table.
+
+```powershell
+python -m pip install -r requirements-cnn.txt
+python -m scripts.run_bci_cnn --dataset both --subjects 1 2 3 4 5 6 7 8 9 --seed 42
+```
+
+See [CNN benchmark commands and output guide](docs/cnn_bci_benchmark.md).

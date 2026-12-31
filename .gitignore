@@ -71,3 +71,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# Version CNN experiment figures alongside their source evidence.
+!outputs/experiments/cnn_bci/**/figures/

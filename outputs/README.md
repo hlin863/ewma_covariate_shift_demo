@@ -91,3 +91,15 @@ Hotelling decisions, PNG/SVG assets, and event logs remain unchanged. Official
 GDF recordings (and 2A evaluation-label files for trial selection) are needed
 locally; absent inputs generate explicit failures, not synthetic figures. See
 [KL output archive](experiments/kl_stage2/README.md).
+
+
+## Frozen CNN classification
+
+CNN runs are recorded under `experiments/cnn_bci/<dataset>/subject_<NN>/<run_id>/`.
+Each new run writes numerical evidence, a CPU-portable model state dict and
+normalisation statistics, plus PNG/SVG learning curves, confusion matrix and
+chronological evaluation accuracy. Cohort coverage, dataset means and
+comparison figures are stored separately under
+`experiments/cnn_bci/cohort_runs/<cohort_id>/`.
+The [CNN benchmark guide](../docs/cnn_bci_benchmark.md) documents the commands,
+figure regeneration, and archived SVM compatibility checks.
