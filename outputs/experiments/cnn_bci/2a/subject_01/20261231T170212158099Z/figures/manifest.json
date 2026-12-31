@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "name": "learning_curves",
+      "files": [
+        "learning_curves.png",
+        "learning_curves.svg"
+      ],
+      "source_files": [
+        "training_history.csv"
+      ]
+    },
+    {
+      "name": "confusion_matrix",
+      "files": [
+        "confusion_matrix.png",
+        "confusion_matrix.svg"
+      ],
+      "source_files": [
+        "summary.json"
+      ]
+    },
+    {
+      "name": "evaluation_accuracy",
+      "files": [
+        "evaluation_accuracy.png",
+        "evaluation_accuracy.svg"
+      ],
+      "source_files": [
+        "trials.csv"
+      ]
+    }
+  ],
+  "figure_count": 3
+}
