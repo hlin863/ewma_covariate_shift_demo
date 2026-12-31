@@ -1,0 +1,35 @@
+{
+  "artifacts": [
+    {
+      "name": "subject_accuracy",
+      "files": [
+        "subject_accuracy.png",
+        "subject_accuracy.svg"
+      ],
+      "source_files": [
+        "coverage.csv"
+      ]
+    },
+    {
+      "name": "balanced_accuracy",
+      "files": [
+        "balanced_accuracy.png",
+        "balanced_accuracy.svg"
+      ],
+      "source_files": [
+        "coverage.csv"
+      ]
+    },
+    {
+      "name": "accuracy_difference_pp",
+      "files": [
+        "accuracy_difference_pp.png",
+        "accuracy_difference_pp.svg"
+      ],
+      "source_files": [
+        "coverage.csv"
+      ]
+    }
+  ],
+  "figure_count": 3
+}

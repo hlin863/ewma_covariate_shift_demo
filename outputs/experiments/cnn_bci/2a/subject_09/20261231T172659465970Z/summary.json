@@ -1,0 +1,65 @@
+{
+  "dataset": "2a",
+  "subject": 9,
+  "seed": 42,
+  "accuracy": 0.8958333333333334,
+  "balanced_accuracy": 0.8958333333333333,
+  "macro_f1": 0.8955866002803694,
+  "cohen_kappa": 0.7916666666666666,
+  "confusion_matrix": [
+    [
+      61,
+      11
+    ],
+    [
+      4,
+      68
+    ]
+  ],
+  "training_trials": 100,
+  "validation_trials": 44,
+  "evaluation_trials": 144,
+  "sampling_frequency": 250.0,
+  "channel_names": [
+    "C3",
+    "FC3",
+    "CP3",
+    "C5",
+    "C1",
+    "C4",
+    "FC4",
+    "CP4",
+    "C2",
+    "C6"
+  ],
+  "model_config": {
+    "n_channels": 10,
+    "n_samples": 750,
+    "n_classes": 2,
+    "temporal_filters": 8,
+    "short_kernel": 33,
+    "long_kernel": 65,
+    "depth_multiplier": 2,
+    "separable_kernel": 15,
+    "dropout": 0.25,
+    "pooled_bins": 4
+  },
+  "training_config": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 16,
+    "max_epochs": 150,
+    "patience": 15,
+    "seed": 42
+  },
+  "epochs_trained": 89,
+  "best_epoch": 74,
+  "best_validation_loss": 0.01791234128177166,
+  "training_seconds": 42.47985920000065,
+  "inference_seconds": 0.07763989999875776,
+  "trainable_parameters": 3026,
+  "device": "cpu",
+  "torch_version": "2.16.0+cpu",
+  "commit": "3fc3fb053f6e35daa6756b12a347ee82173937f1",
+  "evaluation_type": "frozen_cross_session_binary"
+}
