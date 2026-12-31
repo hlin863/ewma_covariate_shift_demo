@@ -420,6 +420,7 @@ def run_dataset_2a_subject(
     variance_update_mode: str = "always",
     calibrate_control_limit_from_validation: bool = False,
     validation_false_alarm_rate: float = 0.05,
+    report_infeasible_stage2: bool = False,
 ) -> Dataset2AExperimentResult:
     subject_id = f"A{subject:02d}"
     if subject_id not in PUBLISHED_2A_RESULTS:
@@ -465,6 +466,7 @@ def run_dataset_2a_subject(
             validation_alpha=validation_alpha,
             covariance_method=covariance_method,
             minimum_alarm_gap=minimum_alarm_gap,
+            report_infeasible_stage2=report_infeasible_stage2,
         ),
     )
     return Dataset2AExperimentResult(
@@ -514,3 +516,4 @@ def build_feature_timeline(feature_result, feature_index=0):
             for i in order
         ],
     }
+

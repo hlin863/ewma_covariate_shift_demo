@@ -1,0 +1,19 @@
+{
+  "dataset": "2b",
+  "subject": "B03",
+  "effective_lambda": 0.6,
+  "effective_L": 1.96,
+  "effective_pca_dimension": 20,
+  "training_pca_sha256": "b3b70bd33fee5321599f9c52ec956f4ad67f19b2a399ab9d46eea2e127e8a4a8",
+  "testing_pca_sha256": "15941dbca85ddc5a246473d914554e43d351d222ac46de91af563d5780774619",
+  "times_sha256": "d55f361ddb73a71e0fbe36d0c38f9eac8c5937dfeec4b63c95a561c5283d03d2",
+  "alpha": 0.05,
+  "variance_smoothing": 0.05,
+  "variance_update_mode": "always",
+  "ewma_initialization": "training_mean",
+  "audit_minimum_alarm_gap": 0,
+  "audit_covariance_method": "empirical",
+  "audit_regularization": 1e-06,
+  "adaptive_target_df2": 10,
+  "interpretation": "Matched descriptive alternatives; not calibrated detection accuracy."
+}

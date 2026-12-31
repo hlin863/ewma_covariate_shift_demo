@@ -122,6 +122,7 @@ def main() -> None:
         "--dataset2a-evaluation-mode", args.dataset2a_evaluation_mode,
         "--subjects", *map(str, args.subjects),
         "--validation-mode", "paper_two_sample",
+        "--report-infeasible-stage2",
         "--minimum-alarm-gap", str(args.minimum_alarm_gap),
         "--pca-components", args.pca_components,
         "--components-per-side", str(args.components_per_side),
@@ -191,3 +192,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

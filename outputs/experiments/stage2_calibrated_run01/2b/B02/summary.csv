@@ -1,0 +1,9 @@
+candidate,mode,d,H,warnings,tested,confirmed,tested_per_warning,confirmed_per_tested,confirmed_per_warning,nonconfirmed_tests,insufficient_df,insufficient_reference,pending,other_untested,mean_tested_lag_trials,dataset,subject
+fixed_d20_h5,equal_windows,20,5.0,12,0,0,0.0,,0.0,0,12,0,0,0,,2b,B02
+fixed_d20_h10,equal_windows,20,10.0,12,0,0,0.0,,0.0,0,11,0,1,0,,2b,B02
+fixed_d20_h15,equal_windows,20,15.0,12,10,1,0.8333333333333334,0.1,0.08333333333333333,9,0,0,2,0,15.0,2b,B02
+fixed_d20_h20,equal_windows,20,20.0,12,10,0,0.8333333333333334,0.0,0.0,10,0,0,2,0,20.0,2b,B02
+fixed_d3_h10,equal_windows,3,10.0,12,11,0,0.9166666666666666,0.0,0.0,11,0,0,1,0,10.0,2b,B02
+fixed_d18_h10,equal_windows,18,10.0,12,11,0,0.9166666666666666,0.0,0.0,11,0,0,1,0,10.0,2b,B02
+adaptive_d20,adaptive_windows,20,,12,10,1,0.8333333333333334,0.1,0.08333333333333333,9,0,0,2,0,16.0,2b,B02
+training_reference_d20,training_reference,20,,12,12,5,1.0,0.4166666666666667,0.4166666666666667,7,0,0,0,0,0.0,2b,B02

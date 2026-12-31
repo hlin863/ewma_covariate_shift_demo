@@ -435,7 +435,7 @@ def validate_multivariate_alarms(
             "hotelling_t_squared": np.nan,
             "f_statistic": np.nan,
             "degrees_of_freedom_1": observations.shape[1],
-            "degrees_of_freedom_2": np.nan,
+            "degrees_of_freedom_2": (hotelling_config.before_size + hotelling_config.after_size - observations.shape[1] - 1),
             "critical_value": np.nan,
             "p_value": np.nan,
             "status": None,
@@ -506,3 +506,4 @@ def validate_multivariate_alarms(
         records,
         columns=columns,
     )
+
